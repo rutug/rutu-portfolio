@@ -1,4 +1,4 @@
-import { Open_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import "./globals.css";
 import Cursor from "./components/Cursor";
 import Footer from "./components/Footer";
@@ -6,8 +6,10 @@ import NavigationBar from "./components/NavBar";
 import ProfileBar from "./components/ProfileBar";
 import { SITE_URL } from "./constants";
 
-const openSans = Open_Sans({ 
-  subsets: ['latin'],
+// Kept in the project, so builds don't wait for Google Fonts or fail when it can't be reached.
+const openSans = localFont({
+  src: './fonts/open-sans-latin.woff2', // Open Sans (OFL licence), Latin letters, every weight
+  weight: '300 800',
   display: 'swap',
 });
 
