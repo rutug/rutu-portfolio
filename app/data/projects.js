@@ -1,3 +1,4 @@
+import { PROJECT_LINKS } from "../constants";
 import bullmq from "../Logos/bullmq.png";
 import portfolio from "../Logos/portfolio.png";
 
@@ -74,7 +75,7 @@ export const projects = [
       "Web app isolates each user's data with row-level security",
     ],
     technologies: ["Next.js", "TypeScript", "Electron", "Supabase", "Google Drive API"],
-    repoUrl: "https://github.com/rutug/googall",
+    repoUrl: PROJECT_LINKS.driveCollabCode,
   },
   {
     id: "confidential-guard",
@@ -95,7 +96,7 @@ export const projects = [
       "Benchmarked against plain rules and an LLM classifier on a synthetic dataset",
     ],
     technologies: ["Python", "Claude Code Hooks", "Jev API"],
-    repoUrl: "https://github.com/rutug/GuradnGovern",
+    repoUrl: PROJECT_LINKS.confidentialGuardCode,
   },
   {
     id: "tripper",
@@ -135,7 +136,7 @@ export const projects = [
       "Syncs health data from the watch to Apple Health",
     ],
     technologies: ["Swift", "SwiftUI", "Kotlin", "Wear OS", "Bluetooth LE", "HealthKit"],
-    basedOn: { name: "WatchBridge (MIT)", url: "https://github.com/Irwanripansyahh/watchbridge" },
+    basedOn: { name: "WatchBridge (MIT)", url: PROJECT_LINKS.watchBridgeOriginal },
   },
   {
     id: "my-room",
@@ -228,9 +229,9 @@ export const projects = [
       "A web interface for monitoring and managing BullMQ queues, packaged as a Docker image so it can run next to any Redis instance.",
     highlights: ["Shows the state of jobs and queues at a glance", "Published on Docker Hub"],
     technologies: ["Node.js", "Redis", "Docker"],
-    demoUrl: "https://hub.docker.com/r/ethene7887/bullmq-dashboard",
+    demoUrl: PROJECT_LINKS.bullmqDemo,
     demoLabel: "Docker Hub",
-    repoUrl: "https://github.com/rutug/bullmq-dashboard",
+    repoUrl: PROJECT_LINKS.bullmqCode,
   },
   {
     id: "grpc-benchmark",
@@ -260,8 +261,8 @@ export const projects = [
     description: "My personal portfolio, built with Next.js and Tailwind CSS and animated with Framer Motion.",
     highlights: [],
     technologies: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
-    demoUrl: "https://rutu-portfolio-cyan.vercel.app/",
+    demoUrl: PROJECT_LINKS.portfolioDemo,
     demoLabel: "Visit site",
-    repoUrl: "https://github.com/rutug/rutu-portfolio",
+    repoUrl: PROJECT_LINKS.portfolioCode,
   },
 ];

@@ -2,7 +2,7 @@
 
 import React, { ViewTransition } from 'react';
 import { FileDown, Instagram, Mail } from 'lucide-react';
-import { profile } from '../data/profile';
+import { EMAIL, LINKS } from '../constants';
 
 const WhatsAppIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -11,10 +11,10 @@ const WhatsAppIcon = (props) => (
 );
 
 const ACTIONS = [
-  { label: 'Resume', name: 'Download resume', href: profile.resume, icon: FileDown, color: 'text-purple-300', download: true },
-  { label: 'Email', name: 'Email me', href: `mailto:${profile.email}`, icon: Mail, color: 'text-sky-300' },
-  { label: 'WhatsApp', name: 'Message me on WhatsApp', href: `https://wa.me/${profile.whatsapp}`, icon: WhatsAppIcon, color: 'text-emerald-400', target: '_blank', rel: 'noopener noreferrer' },
-  profile.instagram && { label: 'Instagram', name: 'Find me on Instagram', href: `https://www.instagram.com/${profile.instagram}/`, icon: Instagram, color: 'text-pink-400', target: '_blank', rel: 'noopener noreferrer' },
+  { label: 'Resume', name: 'Download resume', href: LINKS.resume, icon: FileDown, color: 'text-purple-300', download: true },
+  { label: 'Email', name: 'Email me', href: `mailto:${EMAIL}`, icon: Mail, color: 'text-sky-300' },
+  LINKS.whatsapp && { label: 'WhatsApp', name: 'Message me on WhatsApp', href: LINKS.whatsapp, icon: WhatsAppIcon, color: 'text-emerald-400', target: '_blank', rel: 'noopener noreferrer' },
+  LINKS.instagram && { label: 'Instagram', name: 'Find me on Instagram', href: LINKS.instagram, icon: Instagram, color: 'text-pink-400', target: '_blank', rel: 'noopener noreferrer' },
 ].filter(Boolean);
 
 export const LARGE_BUTTON =

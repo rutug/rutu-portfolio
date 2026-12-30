@@ -7,6 +7,7 @@ import RainbowText from "../components/Rainbow";
 import SectionNav from "../components/SectionNav";
 import TechnologiesKnown from "../components/TechIcons";
 import Timeline from "../components/Timeline";
+import { LINKS } from "../constants";
 import { education, experience, leadership, problems, profile, skillGroups } from "../data/profile";
 import { projects } from "../data/projects";
 
@@ -76,13 +77,13 @@ export default function About() {
             <Link href="/work" className="inline-flex items-center gap-2 rounded-full bg-white min-h-11 px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-gray-200">
               See my work <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a href={profile.resume} download className={SECONDARY}>
+            <a href={LINKS.resume} download className={SECONDARY}>
               <FileDown className="h-4 w-4" aria-hidden="true" /> Download resume
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
               <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
             </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
               <Github className="h-4 w-4" aria-hidden="true" /> GitHub
             </a>
           </div>

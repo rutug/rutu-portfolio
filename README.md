@@ -12,6 +12,7 @@ npm run resume   # rebuilds public/Rutwek_Hirwe_Resume.pdf from resume/resume.ht
 
 ## Where the content lives
 
+- `app/constants.js`: every link (resume, email, WhatsApp, Instagram, LinkedIn, GitHub, companies, projects)
 - `app/data/projects.js`: projects, their status badges and timelines
 - `app/data/profile.js`: experience, skills, education and the problems I solve
 - `resume/resume.html`: the downloadable resume

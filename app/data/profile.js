@@ -1,3 +1,4 @@
+import { COMPANY_LINKS } from "../constants";
 import docker from "../Logos/docker.png";
 import linux from "../Logos/linux.png";
 import next from "../Logos/next.png";
@@ -19,24 +20,18 @@ export const profile = {
   name: "Rutwek Hirwe",
   role: "Consultant at Jade Global",
   location: "Pune, India",
-  github: "https://github.com/rutug",
-  linkedin: "https://www.linkedin.com/in/rutwek-hirwe-67a3b9192/",
-  email: "rutwekrh@gmail.com",
-  whatsapp: "917758827826", // Country code first, digits only
-  instagram: "__rutwek", // Username without the @. The Instagram button is hidden while this is empty.
-  resume: "/Rutwek_Hirwe_Resume.pdf", // Made from resume/resume.html
 };
 
 // One entry per company, newest first. Roles inside a company are newest first too.
 export const experience = [
   {
     company: "Jade Global",
-    url: "https://www.linkedin.com/company/jade-global/",
+    url: COMPANY_LINKS.jadeGlobal,
     logo: jadeGlobal,
     product: {
       name: "Kanverse.ai",
       logo: kanverse,
-      url: "https://www.linkedin.com/company/kanverseai/",
+      url: COMPANY_LINKS.kanverse,
       description: "an agentic AI platform for enterprise workflows",
     },
     achievements: [
@@ -68,7 +63,7 @@ export const experience = [
   },
   {
     company: "Skilzen",
-    url: "https://www.linkedin.com/company/skilzen/",
+    url: COMPANY_LINKS.skilzen,
     logo: skilzen,
     achievements: [
       "Developed backend services with Python and Next.js, deployed on AWS",
@@ -82,7 +77,7 @@ export const experience = [
   },
   {
     company: "QDS Pro",
-    url: "https://www.linkedin.com/company/qds-pro/",
+    url: COMPANY_LINKS.qdsPro,
     logo: qdsPro,
     location: "Mumbai, Maharashtra",
     roles: [{ title: "Frontend Developer Intern", date: "Nov 2019 - Jan 2020" }],
