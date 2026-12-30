@@ -22,6 +22,18 @@ export const profile = {
   location: "Pune, India",
 };
 
+// The typing text on Home. The phrases loop: add, remove or reword them freely, but keep each under about 28 letters.
+export const intro = {
+  lead: "Software developer and consultant who",
+  phrases: [
+    "solves business problems",
+    "builds AI agents",
+    "automates slow work",
+    "connects your systems",
+    "ships full-stack apps",
+  ],
+};
+
 // One entry per company, newest first. Roles inside a company are newest first too.
 export const experience = [
   {
