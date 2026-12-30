@@ -23,7 +23,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/rutwek-hirwe-67a3b9192/",
   email: "rutwekrh@gmail.com",
   whatsapp: "917758827826", // Country code first, digits only
-  instagram: "", // Username without the @. The Instagram button is hidden while this is empty.
+  instagram: "__rutwek", // Username without the @. The Instagram button is hidden while this is empty.
   resume: "/Rutwek_Hirwe_Resume.pdf", // Made from resume/resume.html
 };
 
