@@ -4,7 +4,7 @@ import Cursor from "./components/Cursor";
 import Footer from "./components/Footer";
 import NavigationBar from "./components/NavBar";
 import ProfileBar from "./components/ProfileBar";
-import { SITE_URL } from "./data/site";
+import { SITE_URL } from "./constants";
 
 const openSans = Open_Sans({ 
   subsets: ['latin'],

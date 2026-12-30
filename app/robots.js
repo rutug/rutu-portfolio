@@ -1,4 +1,4 @@
-import { SITE_URL } from "./data/site";
+import { SITE_URL } from "./constants";
 
 export default function robots() {
   return {
