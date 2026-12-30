@@ -94,7 +94,6 @@ const RevealFx = forwardRef(({
   return (
     <div
       ref={ref}
-      aria-hidden="true"
       style={revealStyle}
       className={className}
       {...rest}

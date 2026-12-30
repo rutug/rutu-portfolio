@@ -1,242 +1,144 @@
-"use client";
-import RevealFx from "../components/RevealFx";
-import Timeline from "../components/Timeline";
+import { ViewTransition } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, FileDown, Github, Linkedin } from "lucide-react";
 import AcademicDetail from "../components/Academics";
+import RainbowText from "../components/Rainbow";
+import SectionNav from "../components/SectionNav";
 import TechnologiesKnown from "../components/TechIcons";
-import { FileIcon } from 'lucide-react';
-import { useEffect, useState, useRef } from 'react';
-import docker from "../Logos/docker.png"
-import js from "../Logos/js.png"
-import linux from "../Logos/linux.png"
-import next from "../Logos/next.png"
-import react from "../Logos/react.png"
-import vuejs from "../Logos/vue-js.png"
-import motion from "../Logos/motion.svg"
-import python from "../Logos/python.png"
-import tailwindcss from "../Logos/Tailwind.png"
-import redis from "../Logos/redis.png"
-import nodejs from "../Logos/node-js.svg"
-import git from "../Logos/Git.png"
-import mongodb from "../Logos/mongodb.png"
+import Timeline from "../components/Timeline";
+import { education, experience, leadership, problems, profile, skillGroups } from "../data/profile";
+import { projects } from "../data/projects";
+
+export const metadata = { title: "About" };
+
+const sections = [
+  { id: "about", label: "About" },
+  { id: "problems", label: "Problems I solve" },
+  { id: "experience", label: "Experience" },
+  { id: "building", label: "What I build" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+];
+
+const SECONDARY = "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-gray-200 transition-colors hover:bg-white/10";
+
+const highlights = [
+  { value: "3+ years", label: "at Jade Global" },
+  { value: "20+ AI agents", label: "built for document work" },
+  { value: "60% better", label: "agent accuracy with my memory framework" },
+  { value: "2 awards", label: "and 2 promotions" },
+];
+
+const building = [
+  { id: "lyriclock", title: "Native apps", text: "Mac, iPhone and Android apps, from a lyrics screen to a multi-account Drive client." },
+  { id: "mac-apps-store", title: "Full-stack products", text: "Storefronts, payments and licensing, from the interface down to the API." },
+  { id: "tripper", title: "Connected hardware", text: "ESP32 displays and smart lights that talk to a phone over Bluetooth." },
+].map((item) => ({ ...item, image: projects.find((p) => p.id === item.id).image }));
+
+function Section({ id, title, children }) {
+  return (
+    <section id={id} className="scroll-mt-44 md:scroll-mt-56">
+      <h2 className="mb-6 text-2xl md:text-3xl font-semibold text-gray-100">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function About() {
-  const [activeSection, setActiveSection] = useState('about');
-
-  const [isNavVisible, setIsNavVisible] = useState(true);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Mobile nav visibility logic
-      if (window.innerWidth < 1024) {
-        const scrollDelta = currentScrollY - lastScrollY.current;
-
-        // Hide on scroll down
-        if (scrollDelta > 5 && currentScrollY > 50) {
-          setIsNavVisible(false);
-        }
-        // Show on scroll up or if near top
-        else if (scrollDelta < -5 || currentScrollY < 50) {
-          setIsNavVisible(true);
-        }
-      }
-      lastScrollY.current = currentScrollY;
-
-      const sections = document.querySelectorAll('section[id]');
-
-      let found = false;
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (!found && rect.top <= 100 && rect.bottom > 100) {
-          setActiveSection(section.id);
-          found = true;
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navItems = [
-    { id: 'about', label: 'About Me' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'education', label: 'Education' },
-    { id: 'technologies', label: 'Technologies' },
-  ];
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    const headerOffset = 100;
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({
-      top: elementPosition - headerOffset,
-      behavior: 'smooth'
-    });
-  };
-
-  const experiences = [
-    {
-      title: "Software Engineer - Kanverse.ai",
-      badge: "",
-      date: "July 2023- Present",
-      description: "",
-      icon: <FileIcon className="w-4 h-4" />
-    },
-    {
-      title: "Intern- Jade Global Software Pvt. Ltd.",
-      badge: "",
-      date: "March 2023- July 20203",
-      description: "",
-      icon: <FileIcon className="w-4 h-4" />
-    },
-  ]
-
-  const academics = [
-    {
-      title: "B.Tech. (IT)",
-      subtitle: "Savitribai Phule Pune University",
-      year: "2023",
-      location: "Pune, Maharashtra"
-    },
-    {
-      title: "HSC",
-      subtitle: "Shri Shivaji Science College, Amravati",
-      year: "2018",
-      location: "Amravati, Maharshtra"
-    },
-    {
-      title: "SSC",
-      subtitle: "Vidyaniketan English School",
-      year: "2016",
-      location: "Maharashtra"
-    }
-  ];
-
-  const technologies = [
-    {
-      name: 'NextJs',
-      imagePath: next
-    },
-    {
-      name: 'Reactjs',
-      imagePath: react
-    },
-    {
-      name: 'Node.js',
-      imagePath: nodejs
-    },
-    {
-      name: 'VueJs',
-      imagePath: vuejs
-    },
-    {
-      name: 'Mongo DB',
-      imagePath: mongodb
-    },
-    {
-      name: 'Framer Motion',
-      imagePath: motion
-    },
-    {
-      name: 'Docker',
-      imagePath: docker
-    },
-    {
-      name: 'Redis',
-      imagePath: redis
-    },
-    {
-      name: 'Python',
-      imagePath: python
-    },
-    {
-      name: 'Git',
-      imagePath: git
-    },
-    {
-      name: 'Linux',
-      imagePath: linux
-    },
-    {
-      name: 'Tailwind CSS',
-      imagePath: tailwindcss
-    }
-  ];
-
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
-      <div className={`w-full lg:w-1/4 lg:fixed lg:left-0 lg:h-screen bg-black/50 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none sticky top-0 z-30 pt-32 lg:pt-0 transition-transform duration-300 ${isNavVisible ? 'translate-y-0' : '-translate-y-full lg:translate-y-0'}`}>
-        <div className="h-full flex items-center px-4 py-2 lg:p-12">
-          <nav className="w-full flex lg:flex-col gap-8 lg:gap-4 overflow-x-auto lg:overflow-visible py-2 scrollbar-thin">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`whitespace-nowrap pb-2 text-sm lg:text-lg transition-all duration-300 text-left
-                  ${activeSection === item.id
-                    ? 'text-white font-medium border-b-2 border-blue-400 lg:border-b-0 lg:border-l-2 lg:pl-4'
-                    : 'text-gray-400 hover:text-gray-200 lg:hover:pl-2'
-                  }`}
-              >
-                {item.label}
-              </button>
+    <ViewTransition enter={{ glide: "page-in", default: "page-in-now" }} exit="page-out" default="none">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-16 md:pt-20 pb-12 md:pb-20 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+      <aside className="hidden lg:block">
+        <div className="sticky top-[calc(var(--top-bar)+8rem)]">
+          <SectionNav items={sections} />
+        </div>
+      </aside>
+
+      <div className="space-y-16 md:space-y-20">
+        <section id="about" className="scroll-mt-44 md:scroll-mt-56">
+          <h1 className="text-[2rem] leading-[1.15] sm:text-4xl sm:leading-[1.15] md:text-5xl md:leading-[1.1] font-bold tracking-tight text-gray-100">
+            I solve <RainbowText>business problems</RainbowText> with software and AI.
+          </h1>
+          <div className="mt-6 max-w-2xl space-y-4 text-base md:text-lg leading-relaxed text-gray-300">
+            <p>
+              I&apos;m a consultant who still writes the code. Bring me a slow process, a pile of documents or systems
+              that don&apos;t connect, and I&apos;ll work out what is really wrong, design the solution and build it.
+            </p>
+            <p>
+              At Jade Global I work on Kanverse.ai, where I&apos;ve built an agentic AI platform for enterprise
+              workflows. On my own I build complete products, from Mac and Android apps to payment systems and connected
+              hardware.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/work" className="inline-flex items-center gap-2 rounded-full bg-white min-h-11 px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-gray-200">
+              See my work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a href={profile.resume} download className={SECONDARY}>
+              <FileDown className="h-4 w-4" aria-hidden="true" /> Download resume
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+              <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+              <Github className="h-4 w-4" aria-hidden="true" /> GitHub
+            </a>
+          </div>
+
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-8 md:grid-cols-4">
+            {highlights.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm text-gray-400">{label}</dt>
+                <dd className="text-xl font-semibold text-gray-100">{value}</dd>
+              </div>
             ))}
-          </nav>
-        </div>
-      </div>
+          </dl>
+        </section>
 
-      <div className="w-full lg:w-3/4 lg:ml-[25%] pt-24 lg:pt-12 px-4 lg:px-12">
-        <div className="max-w-4xl mx-auto space-y-32">
-          <RevealFx>
-            <section id="about">
-              <div className="w-full py-16">
-                <h2 className="text-3xl font-medium text-gray-200 mb-6">About Me</h2>
-                <div className="p-6 bg-white/5 backdrop-blur-sm rounded-lg border border-gray-700/50">
-                  <p className="text-gray-400 leading-relaxed">
-                    I&apos;m a software engineer passionate about building elegant solutions...
-                  </p>
+        <Section id="problems" title="Problems I solve">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {problems.map(({ title, text }) => (
+              <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+                <h3 className="text-lg font-medium text-gray-100">{title}</h3>
+                <p className="mt-2 leading-relaxed text-gray-400">{text}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="experience" title="Experience">
+          <Timeline items={experience} />
+        </Section>
+
+        <Section id="building" title="What I build">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {building.map(({ id, title, text, image }) => (
+              <Link key={id} href="/work" className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25">
+                <div className="relative h-44 overflow-hidden sm:h-36">
+                  <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 280px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-              </div>
-            </section>
-          </RevealFx>
-
-          <RevealFx>
-            <section id="experience">
-              <div className="w-full py-16">
-                <h2 className="text-3xl font-medium text-gray-200 mb-6">Experience</h2>
-                <Timeline items={experiences} />
-              </div>
-            </section>
-          </RevealFx>
-
-          <RevealFx>
-            <section id="education">
-              <div className="w-full py-16">
-                <h2 className="text-3xl font-medium text-gray-200 mb-6">Education</h2>
-                <AcademicDetail academics={academics} />
-              </div>
-            </section>
-          </RevealFx>
-
-          <RevealFx>
-            <section id="technologies">
-              <div className="w-full py-16">
-                <h2 className="text-3xl font-medium text-gray-200 mb-6">Technologies I Work With</h2>
-                <div className="rounded-lg border border-gray-700/50 backdrop-blur-sm bg-white/5 p-6">
-                  <TechnologiesKnown
-                    technologies={technologies}
-                    iconsPerRow={4}
-                    iconSize="md"
-                  />
+                <div className="p-5">
+                  <h3 className="font-medium text-gray-100">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-gray-400">{text}</p>
                 </div>
-              </div>
-            </section>
-          </RevealFx>
-        </div>
+              </Link>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <TechnologiesKnown groups={skillGroups} />
+        </Section>
+
+        <Section id="education" title="Education">
+          <AcademicDetail items={education} />
+          <h3 className="mt-12 mb-4 text-xl font-semibold text-gray-100">Leadership at college</h3>
+          <AcademicDetail items={leadership} />
+        </Section>
       </div>
     </div>
+    </ViewTransition>
   );
 }

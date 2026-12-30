@@ -1,41 +1,44 @@
 import { Open_Sans } from 'next/font/google';
 import "./globals.css";
 import Cursor from "./components/Cursor";
-import { Providers } from "./providers";
 import Footer from "./components/Footer";
 import NavigationBar from "./components/NavBar";
+import ProfileBar from "./components/ProfileBar";
+import { SITE_URL } from "./data/site";
 
 const openSans = Open_Sans({ 
   subsets: ['latin'],
   display: 'swap',
 });
 
+const title = "Rutwek Hirwe | Software Developer and Consultant";
+const description =
+  "Rutwek Hirwe is a software developer and consultant in Pune who solves business problems with AI agents, automation and full-stack software.";
+
 export const metadata = {
-  title: {
-    template: '%s | RH',
-    default: 'RH',
-  },
-  description: "Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: { template: "%s | Rutwek Hirwe", default: title },
+  description,
+  openGraph: { title, description, url: "/", siteName: "Rutwek Hirwe", type: "website", images: ["/projects/tripper.jpg"] },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0a0a0a',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-        <link
-          rel="icon"
-          href="/logo-black.ico"
-          sizes="any"
-        />
-      </head>
       <body className={openSans.className}>
-        <div className="relative flex flex-col min-h-screen">
+        <div className="relative flex flex-col min-h-dvh">
           <NavigationBar />
-          <main className="flex-grow pb-24 md:pb-0">
-            <Providers>
-              {children}
-            </Providers>
+          <ProfileBar />
+          <main className="flex flex-grow flex-col [&>*]:w-full">
+            {children}
           </main>
           <Footer />
         </div>

@@ -1,205 +1,98 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import React from 'react';
 import Image from 'next/image';
-import { ExternalLink, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import StatusBadge from './StatusBadge';
+import { ArrowUpRight, CalendarDays, Clapperboard, Gauge, Lightbulb, PhoneCall, ShieldCheck } from 'lucide-react';
 
-const ProjectCard = ({ project }) => {
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [mounted, setMounted] = useState(false);
-  const cardRef = useRef(null);
-  const scrollYRef = useRef(0);
+const ICONS = {
+  clapperboard: Clapperboard,
+  gauge: Gauge,
+  lightbulb: Lightbulb,
+  phone: PhoneCall,
+  shield: ShieldCheck,
+};
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+/** The project's screenshot, or its icon on the accent colours when there is none. */
+export const ProjectCover = ({ project, sizes, className = '' }) => {
+  const [from, to] = project.accent;
+  const Icon = ICONS[project.icon];
 
-  useEffect(() => {
-    if (selectedProject) {
-      // Lock the page at current scroll position and prevent any scroll effect
-      scrollYRef.current = window.scrollY || window.pageYOffset || 0;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollYRef.current}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-    } else {
-      // Restore scroll to previous position
-      const y = Math.abs(parseInt(document.body.style.top || '0', 10)) || 0;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      if (y) window.scrollTo(0, y);
-    }
-    return () => {
-      // Cleanup in case modal unmounts while open
-      const y = Math.abs(parseInt(document.body.style.top || '0', 10)) || 0;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      if (y) window.scrollTo(0, y);
-    };
-  }, [selectedProject]);
-
-  const openModal = () => {
-    setSelectedProject(project);
-  };
-
-  const closeModal = () => {
-    setSelectedProject(null);
-  };
+  if (project.image) {
+    return (
+      <Image
+        src={project.image}
+        alt={`${project.title} preview`}
+        fill
+        sizes={sizes}
+        className={`object-cover object-top ${className}`}
+      />
+    );
+  }
 
   return (
-    <>
-      {/* Responsive Card */}
-      <motion.div
-        ref={cardRef}
-        onClick={openModal}
-        className="cursor-pointer w-full h-full min-h-[300px] sm:min-h-[320px]"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-      >
-        <div className="h-full rounded-lg border border-gray-700/50 backdrop-blur-sm bg-white/5 overflow-hidden hover:border-gray-600/70 transition-colors duration-300">
-          {/* Image container - responsive height */}
-          <motion.div className="relative h-40 sm:h-48 md:h-52 lg:h-48">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover transition-transform duration-300 hover:scale-105"
-            />
-          </motion.div>
-
-          {/* Card content */}
-          <div className="p-3 sm:p-4 md:p-5">
-            <motion.h3 className="text-base sm:text-lg font-medium text-gray-200 mb-2 line-clamp-1">
-              {project.title}
-            </motion.h3>
-            <p className="text-sm sm:text-base text-gray-400 line-clamp-2 sm:line-clamp-3 leading-relaxed">
-              {project.description}
-            </p>
-          </div>
+    <div
+      className={`absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center ${className}`}
+      style={{
+        background: `radial-gradient(circle at 20% 10%, ${from}99, transparent 60%), radial-gradient(circle at 85% 95%, ${to}99, transparent 60%), #0b0b12`,
+      }}
+    >
+      {Icon && <Icon className="w-14 h-14 text-white" strokeWidth={1.4} aria-hidden="true" />}
+      {project.stat && (
+        <div className="text-white">
+          <div className="text-2xl font-bold">{project.stat.value}</div>
+          <div className="text-xs text-white/80">{project.stat.label}</div>
         </div>
-      </motion.div>
-
-      {/* Responsive Modal */}
-      {mounted && createPortal(
-        <AnimatePresence>
-          {selectedProject && (
-            <>
-              {/* Backdrop - Click outside to close */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm cursor-pointer"
-                onClick={closeModal}
-                aria-label="Close modal"
-              />
-
-              {/* Modal Container - click outside to close */}
-              <div
-                className="fixed inset-0 z-50 pointer-events-none"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85, x: "-50%", y: "-50%" }}
-                  animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                  exit={{ opacity: 0, scale: 0.85, x: "-50%", y: "-50%" }}
-                  transition={{
-                    duration: 0.3,
-                    ease: [0.25, 0.1, 0.25, 1],
-                    opacity: { duration: 0.2 }
-                  }}
-                  className="fixed top-1/2 left-1/2 w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] max-w-[1000px] max-h-[90vh] bg-gray-900/95 rounded-lg border border-gray-700/50 backdrop-blur-sm shadow-2xl overflow-hidden pointer-events-auto"
-                  onClick={(e) => e.stopPropagation()}
-                  data-modal="project-modal"
-                >
-                  {/* Close Button - Fixed positioning */}
-                  <button
-                    onClick={closeModal}
-                    className="absolute right-4 top-4 z-20 p-3 text-gray-400 hover:text-white bg-gray-800/80 hover:bg-gray-700/80 rounded-full transition-all duration-200 backdrop-blur-sm"
-                    aria-label="Close modal"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-
-                  {/* Modal Content - Fixed dimensions with internal scrolling */}
-                  <div className="flex flex-col h-full">
-                    {/* Scrollable Content Area - vertical scroll only */}
-                    <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800">
-                      <div className="p-4 sm:p-6 md:p-8 w-full">
-                        <div className="space-y-4 sm:space-y-6 w-full max-w-full">
-                          {/* Project Image - Responsive size */}
-                          <motion.div className="relative h-48 sm:h-64 md:h-72 lg:h-80 w-full rounded-lg overflow-hidden">
-                            <Image
-                              src={selectedProject.image}
-                              alt={selectedProject.title}
-                              fill
-                              className="object-cover"
-                            />
-                          </motion.div>
-
-                          {/* Project Title - Responsive typography */}
-                          <motion.h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-100 leading-tight">
-                            {selectedProject.title}
-                          </motion.h2>
-
-                          {/* Project Description - Responsive typography */}
-                          <div className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-none">
-                            <p className="whitespace-pre-wrap break-words">
-                              {selectedProject.description}
-                            </p>
-                          </div>
-
-                          {/* Technologies - Responsive layout */}
-                          <div className="flex flex-wrap gap-3">
-                            {selectedProject.technologies.map((tech, index) => (
-                              <span
-                                key={index}
-                                className="px-3 py-1.5 text-sm sm:text-base rounded-full border border-gray-600/50 text-gray-200 bg-gray-800/50 backdrop-blur-sm whitespace-nowrap"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Demo Link - Responsive size */}
-                          {selectedProject.demoUrl && (
-                            <div className="pt-2 pb-4">
-                              <a
-                                href={selectedProject.demoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 px-5 py-3 sm:px-7 sm:py-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base sm:text-lg font-medium transition-all duration-200 hover:scale-105"
-                              >
-                                <span>View Demo</span>
-                                <ExternalLink className="w-5 h-5" />
-                              </a>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </>
-          )}
-        </AnimatePresence>,
-        document.body
       )}
-    </>
+    </div>
+  );
+};
+
+const ProjectCard = ({ project, large = false, onOpen }) => {
+  const [from, to] = project.accent;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className="group relative block w-full h-full text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+    >
+      {/* Glow in the project's colours */}
+      <span
+        aria-hidden="true"
+        className="absolute -inset-1 rounded-3xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-40 group-focus-visible:opacity-40"
+        style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+      />
+
+      <span className="relative flex flex-col h-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d14] transition duration-300 group-hover:-translate-y-1 group-hover:border-white/25">
+        <span className={`relative block w-full overflow-hidden ${large ? 'h-52 sm:h-56 lg:h-80' : 'h-48 sm:h-52'}`}>
+          <ProjectCover
+            project={project}
+            sizes={large ? '(max-width: 1024px) 100vw, 640px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px'}
+            className="transition-transform duration-500 group-hover:scale-105"
+          />
+          <StatusBadge status={project.status} className="absolute left-3 top-3" />
+        </span>
+
+        <span className="flex flex-1 flex-col p-5">
+          <span className="flex items-start justify-between gap-3">
+            <span className={`font-semibold text-gray-100 ${large ? 'text-2xl' : 'text-lg'}`}>{project.title}</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="w-5 h-5 mt-1 shrink-0 text-gray-500 transition duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </span>
+          <span className="mt-1 text-sm md:text-base text-gray-400 leading-relaxed">{project.tagline}</span>
+          <span className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-4 text-xs text-gray-400">
+            <span>{project.platforms.join(' · ')}</span>
+            <span className="flex items-center gap-1.5">
+              <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" /> {project.timeline}
+            </span>
+          </span>
+        </span>
+      </span>
+    </button>
   );
 };
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Source of public/Rutwek_Hirwe_Resume.pdf. After editing, rebuild it with: npm run resume -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rutwek Hirwe - Resume</title>
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9.2pt/1.36 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #22252b; }
+  h1 { margin: 0; font-size: 24pt; line-height: 1.1; letter-spacing: -.4pt; color: #111; }
+  .role { margin: 3pt 0 5pt; font-size: 11pt; color: #5b2bb5; font-weight: 600; }
+  a { color: inherit; text-decoration: none; }
+  .contact { color: #444; }
+  .contact a { color: #3b2a8c; }
+  h2 { margin: 9pt 0 4pt; padding-bottom: 2.5pt; border-bottom: .8pt solid #b9b3cc; font-size: 11.5pt; color: #5b2bb5; break-after: avoid; }
+  h3 { margin: 0; font-size: 10.2pt; color: #111; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; break-after: avoid; }
+  .row span { color: #555; white-space: nowrap; }
+  .sub { color: #444; }
+  .entry .sub { font-size: 8.8pt; }
+  .entry { margin-bottom: 5pt; break-inside: avoid; }
+  ul { margin: 3pt 0 0; padding-left: 12pt; }
+  li { margin-bottom: 1.6pt; }
+  .roles { margin: 3pt 0 4pt; }
+  .roles .row { line-height: 1.5; }
+  .tag { font-size: 8.3pt; color: #5b2bb5; font-weight: 600; }
+  .skills p { margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+<h1>Rutwek Hirwe</h1>
+<p class="role">Consultant and Software Developer | Agentic AI, Python, Full Stack</p>
+<p class="contact">Pune, India | <a href="mailto:rutwekrh@gmail.com">rutwekrh@gmail.com</a> | <a href="https://www.linkedin.com/in/rutwek-hirwe-67a3b9192/">LinkedIn</a> | <a href="https://github.com/rutug">github.com/rutug</a> | <a href="https://leetcode.com/rutwekrh/">leetcode.com/rutwekrh</a> | <a href="https://rutu-portfolio-cyan.vercel.app/">Portfolio</a></p>
+
+<h2>Summary</h2>
+<p>Software developer and consultant with 3.5 years at Jade Global, working on the Kanverse.ai agentic AI platform. Takes a business problem from diagnosis to working software: 20+ AI agents for document extraction, a memory framework that improved agent accuracy by 60%, and event-driven systems on Kafka, Azure Event Hub and Redis. Also designs and builds complete products independently, from Mac, iPhone and Android apps to payment backends and connected hardware.</p>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><h3>Jade Global (Kanverse.ai)</h3><span>Mar 2023 - Present | Pune, India</span></div>
+  <p class="sub">Agentic AI platform for enterprise workflows</p>
+  <div class="roles">
+    <div class="row"><b>Consultant</b><span>Aug 2026 - Present</span></div>
+    <div class="row"><b>Senior Associate Consultant</b><span>Jul 2025 - Aug 2026</span></div>
+    <div class="row"><b>Associate Consultant</b><span>Jul 2023 - Jul 2025</span></div>
+    <div class="row"><b>Software Engineer Intern</b><span>Mar 2023 - Jul 2023</span></div>
+  </div>
+  <ul>
+    <li>Built an agentic AI platform for enterprise workflows using Python, LlamaIndex, Next.js and vector databases.</li>
+    <li>Developed 20+ AI agents for document extraction, converting unstructured documents into structured data.</li>
+    <li>Designed a long-term memory framework, improving agent accuracy and contextual awareness by 60%.</li>
+    <li>Built multi-agent workflows using OpenAI Agents and ReAct, combining reasoning, RAG, retrieval and tool execution.</li>
+    <li>Developed agent orchestration APIs in Python/FastAPI, improving API performance by 25%, integrated with enterprise data.</li>
+    <li>Built vector retrieval pipelines for semantic search and knowledge extraction.</li>
+    <li>Integrated Kafka, Azure Event Hub and Redis Pub/Sub for asynchronous processing and real-time synchronization.</li>
+    <li>Designed a dynamic action framework supporting 100+ configurable application actions and AI-driven workflows.</li>
+    <li>Implemented production AI observability, testing and monitoring with WebSockets, Socket.io, structured logging and automated error detection.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><h3>Full Stack Developer Intern, Skilzen</h3><span>Jun 2022 - Dec 2022 | Hyderabad, India (Remote)</span></div>
+  <ul>
+    <li>Developed backend services using Python and Next.js for scalable cloud deployments on AWS.</li>
+    <li>Integrated Directus and Outline CMS for SaaS platform content management.</li>
+    <li>Improved CI/CD pipelines using Git, boosting developer productivity by 75%.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><h3>Frontend Developer Intern, QDS Pro</h3><span>Nov 2019 - Jan 2020 | Mumbai, India</span></div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>AI and agents:</b> Agentic AI, LlamaIndex, RAG, OpenAI Agents, OpenAI APIs, ReAct, vector databases, Claude Code</p>
+  <p><b>Full stack:</b> Python, JavaScript, TypeScript, FastAPI, Node.js, Express, Next.js, React, Vue.js, Tailwind CSS, WebSockets, Socket.io</p>
+  <p><b>Data and messaging:</b> MongoDB, MySQL, Azure Table Storage, Kafka, Redis Pub/Sub, BullMQ</p>
+  <p><b>Cloud and tools:</b> Azure, AWS, AWS CloudFormation, Docker, Git, Linux, supervisord, Pino</p>
+  <p><b>Native and hardware:</b> Swift, SwiftUI, Kotlin, Jetpack Compose, C++, ESP32, Bluetooth LE</p>
+</div>
+
+<h2>Projects</h2>
+<div class="entry"><div class="row"><h3>UnTube <span class="tag">In production</span></h3><span>Dec 2026</span></div><p>Music and video player for Android, iOS and macOS with synced lyrics, an equalizer and Wi-Fi party mode.</p><p class="sub">Kotlin Multiplatform, Compose, Swift, Rust, FFmpeg</p></div>
+<div class="entry"><div class="row"><h3>WatchBridge <span class="tag">In production</span></h3><span>Dec 2026</span></div><p>Makes a Samsung Galaxy Watch work with an iPhone over Bluetooth: notifications, calls, music and Apple Health. Builds on the open-source WatchBridge (MIT).</p><p class="sub">Swift, SwiftUI, Kotlin, Wear OS, HealthKit</p></div>
+<div class="entry"><div class="row"><h3>BullMQ Dashboard <span class="tag">In production</span></h3><span>Oct 2024</span></div><p>Web dashboard for managing BullMQ queues, published as a public Docker image with custom Redis queue configuration.</p><p class="sub">Node.js, Express, Redis, Docker</p></div>
+<div class="entry"><div class="row"><h3>Confidential Guard <span class="tag">Research</span></h3><span>Sep - Oct 2026</span></div><p>Guardrail that allows, redacts or blocks AI prompts containing secrets. 97.1% recall at 100% precision on 600 synthetic test prompts.</p><p class="sub">Python, Claude Code hooks, Jev API</p></div>
+<div class="entry"><div class="row"><h3>Reel Analyzer <span class="tag">Research</span></h3><span>Dec 2026</span></div><p>Measures the cuts, motion, text and beat of a short video and rebuilds them as a reusable template.</p><p class="sub">Python, FFmpeg, Claude Code</p></div>
+<div class="entry"><div class="row"><h3>gRPC vs REST <span class="tag">Research</span></h3><span>Jun 2026</span></div><p>Latency benchmark sending 10,000 requests over each protocol.</p><p class="sub">Node.js, Express, gRPC, Python</p></div>
+<div class="entry"><div class="row"><h3>Mac Apps Store <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>Storefront and licensing backend with four payment gateways and device-bound, offline-verifiable licences.</p><p class="sub">Next.js, TypeScript, FastAPI, Docker</p></div>
+<div class="entry"><div class="row"><h3>Drive Collab <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>One place to search, preview and upload across multiple Google Drive accounts, as a Mac app and a web app.</p><p class="sub">Next.js, TypeScript, Electron, Supabase</p></div>
+<div class="entry"><div class="row"><h3>LyricLock <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>Full-screen, word-by-word lyrics for macOS with a beat-reactive glow.</p><p class="sub">Swift, SwiftUI, Core Audio, Metal</p></div>
+<div class="entry"><div class="row"><h3>Follow Leads <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>Two Android apps that run a sales team's follow-up calls from one Google Sheet.</p><p class="sub">Kotlin, Jetpack Compose, Google Sheets API</p></div>
+<div class="entry"><div class="row"><h3>Tripper <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>Round motorcycle navigation display fed by an iPhone app over Bluetooth.</p><p class="sub">C++, ESP32-S3, Swift</p></div>
+<div class="entry"><div class="row"><h3>My Room <span class="tag">In progress</span></h3><span>Dec 2026</span></div><p>Turns a Bluetooth LED strip into a smart light for iPhone, Siri and Alexa.</p><p class="sub">Swift, App Intents, C++, ESP32, Matter</p></div>
+<div class="entry"><div class="row"><h3>Portfolio <span class="tag">In production</span></h3><span>Dec 2024 - Present</span></div><p>This portfolio site.</p><p class="sub">Next.js, Tailwind CSS, Framer Motion</p></div>
+
+<h2>Awards</h2>
+<ul>
+  <li>Jade Edge Award, Jade Global, Q1 FY2027</li>
+  <li>Most Valuable Player Award, Jade Global, Q4 FY2025</li>
+</ul>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><h3>B.Tech, Information Technology | CGPA 9.28/10</h3><span>Aug 2019 - Jul 2023</span></div>
+  <p class="sub">G.H. Raisoni College of Engineering and Management, Savitribai Phule Pune University</p>
+</div>
+<div class="row"><p><b>HSC, Science</b>, Shri Shivaji Science College, Amravati</p><span>Jul 2016 - May 2018</span></div>
+<div class="row"><p><b>SSC</b>, Vidyaniketan English School</p><span>Jun 2006 - May 2016</span></div>
+
+<h2>Leadership</h2>
+<div class="row"><p><b>Website Team Head</b>, IEEE Pune Section</p><span>Mar 2021 - Feb 2022</span></div>
+<div class="row"><p><b>Technical Secretary</b>, Student Development Cell, G.H. Raisoni College</p><span>Jan 2020 - May 2021</span></div>
+<div class="row"><p><b>Chairperson</b>, GHRCEM IEEE Student Branch</p><span>Jan 2020 - Mar 2021</span></div>
+</body>
+</html>
