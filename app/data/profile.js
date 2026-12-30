@@ -11,6 +11,7 @@ import nodejs from "../Logos/node-js.svg";
 import git from "../Logos/Git.png";
 import mongodb from "../Logos/mongodb.png";
 import jadeGlobal from "../Logos/jade-global.jpg";
+import kanverse from "../Logos/kanverse.jpg";
 import skilzen from "../Logos/skilzen.jpg";
 import qdsPro from "../Logos/qds-pro.jpg";
 
@@ -30,8 +31,14 @@ export const profile = {
 export const experience = [
   {
     company: "Jade Global",
+    url: "https://www.linkedin.com/company/jade-global/",
     logo: jadeGlobal,
-    product: "Kanverse.ai, an agentic AI platform for enterprise workflows",
+    product: {
+      name: "Kanverse.ai",
+      logo: kanverse,
+      url: "https://www.linkedin.com/company/kanverseai/",
+      description: "an agentic AI platform for enterprise workflows",
+    },
     achievements: [
       "Built the agentic AI platform with Python, LlamaIndex, Next.js and vector databases",
       "Developed 20+ AI agents that turn unstructured documents into structured data",
@@ -61,6 +68,7 @@ export const experience = [
   },
   {
     company: "Skilzen",
+    url: "https://www.linkedin.com/company/skilzen/",
     logo: skilzen,
     achievements: [
       "Developed backend services with Python and Next.js, deployed on AWS",
@@ -74,6 +82,7 @@ export const experience = [
   },
   {
     company: "QDS Pro",
+    url: "https://www.linkedin.com/company/qds-pro/",
     logo: qdsPro,
     location: "Mumbai, Maharashtra",
     roles: [{ title: "Frontend Developer Intern", date: "Nov 2019 - Jan 2020" }],
