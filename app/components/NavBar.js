@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { LogOut } from 'lucide-react';
 import NavIcon from './NavIcon';
+import { useClientValue } from './useClientValue';
 
 // The clock shows the time here.
 const LOCATION = 'Pune, India';
@@ -18,6 +20,8 @@ const NavigationBar = ({
   ]
 }) => {
   const pathname = usePathname();
+  const router = useRouter();
+  const isLoggedIn = useClientValue(() => localStorage.getItem('loggedIn') === '1', false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [currentTime, setCurrentTime] = useState('');
@@ -56,6 +60,10 @@ const NavigationBar = ({
     };
   }, [lastScrollY, pathname]);
 
+  const handleLogout = () => {
+    router.push('/logout');
+  };
+
   const selected = items.findIndex((item) => item.href === pathname);
   const bubble = selected >= 0 && (
     <span
@@ -91,6 +99,12 @@ const NavigationBar = ({
                 </Link>
               ))}
             </div>
+            {isLoggedIn && (
+              <button onClick={handleLogout} className="flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-gray-300 hover:text-white">
+                <LogOut className="w-4 h-4" />
+                <span>Logout</span>
+              </button>
+            )}
           </nav>
         </div>
 
@@ -141,6 +155,12 @@ const NavigationBar = ({
                 </Link>
               ))}
             </div>
+            {isLoggedIn && (
+              <button onClick={handleLogout} className="flex h-[3.25rem] touch-manipulation flex-col items-center justify-center px-3 text-xs text-gray-300">
+                <LogOut className="mb-0.5 h-5 w-5" />
+                <span>Logout</span>
+              </button>
+            )}
           </div>
         </nav>
       </div>
