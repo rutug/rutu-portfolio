@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, FileDown, Github, Linkedin } from "lucide-react";
 import AcademicDetail from "../components/Academics";
 import RainbowText from "../components/Rainbow";
-import SectionNav from "../components/SectionNav";
+import SectionNav, { SectionTabs } from "../components/SectionNav";
 import TechnologiesKnown from "../components/TechIcons";
 import Timeline from "../components/Timeline";
 import { LINKS } from "../constants";
@@ -39,7 +39,7 @@ const building = [
 
 function Section({ id, title, children }) {
   return (
-    <section id={id} className="scroll-mt-44 md:scroll-mt-56">
+    <section id={id} className="scroll-mt-56 md:scroll-mt-64 lg:scroll-mt-56">
       <h2 className="mb-6 text-2xl md:text-3xl font-semibold text-gray-100">{title}</h2>
       {children}
     </section>
@@ -49,6 +49,8 @@ function Section({ id, title, children }) {
 export default function About() {
   return (
     <ViewTransition enter={{ glide: "page-in", default: "page-in-now" }} exit="page-out" default="none">
+    <div>
+    <SectionTabs items={sections} />
     <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-16 md:pt-20 pb-12 md:pb-20 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
       <aside className="hidden lg:block">
         <div className="sticky top-[calc(var(--top-bar)+8rem)]">
@@ -57,7 +59,7 @@ export default function About() {
       </aside>
 
       <div className="space-y-16 md:space-y-20">
-        <section id="about" className="scroll-mt-44 md:scroll-mt-56">
+        <section id="about" className="scroll-mt-56 md:scroll-mt-64 lg:scroll-mt-56">
           <h1 className="text-[2rem] leading-[1.15] sm:text-4xl sm:leading-[1.15] md:text-5xl md:leading-[1.1] font-bold tracking-tight text-gray-100">
             I solve <RainbowText>business problems</RainbowText> with software and AI.
           </h1>
@@ -139,6 +141,7 @@ export default function About() {
           <AcademicDetail items={leadership} />
         </Section>
       </div>
+    </div>
     </div>
     </ViewTransition>
   );
