@@ -10,6 +10,9 @@ import redis from "../Logos/redis.png";
 import nodejs from "../Logos/node-js.svg";
 import git from "../Logos/Git.png";
 import mongodb from "../Logos/mongodb.png";
+import jadeGlobal from "../Logos/jade-global.jpg";
+import skilzen from "../Logos/skilzen.jpg";
+import qdsPro from "../Logos/qds-pro.jpg";
 
 export const profile = {
   name: "Rutwek Hirwe",
@@ -27,6 +30,7 @@ export const profile = {
 export const experience = [
   {
     company: "Jade Global",
+    logo: jadeGlobal,
     product: "Kanverse.ai, an agentic AI platform for enterprise workflows",
     achievements: [
       "Built the agentic AI platform with Python, LlamaIndex, Next.js and vector databases",
@@ -57,6 +61,7 @@ export const experience = [
   },
   {
     company: "Skilzen",
+    logo: skilzen,
     achievements: [
       "Developed backend services with Python and Next.js, deployed on AWS",
       "Integrated Directus and Outline CMS to manage content for a SaaS platform",
@@ -69,6 +74,7 @@ export const experience = [
   },
   {
     company: "QDS Pro",
+    logo: qdsPro,
     location: "Mumbai, Maharashtra",
     roles: [{ title: "Frontend Developer Intern", date: "Nov 2019 - Jan 2020" }],
   },

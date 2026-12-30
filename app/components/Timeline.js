@@ -1,16 +1,26 @@
 import React from 'react';
+import Image from 'next/image';
 import { Award, Check } from 'lucide-react';
 
 /** Work history: one card per company, with its roles on a line. See `experience` in data/profile.js. */
 const Timeline = ({ items }) => (
   <div className="space-y-4">
-    {items.map(({ company, product, period, location, achievements, roles }) => (
+    {items.map(({ company, logo, product, period, location, achievements, roles }) => (
       <article key={company} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
-        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl font-semibold text-gray-100">{company}</h3>
-          <p className="text-sm text-gray-400">{[period, location].filter(Boolean).join(' · ')}</p>
+        <header className="flex items-center gap-4">
+          {logo && (
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/20 sm:h-16 sm:w-16">
+              <Image src={logo} alt="" className="h-[88%] w-[88%] object-contain" />
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-xl font-semibold text-gray-100">{company}</h3>
+              <p className="text-sm text-gray-400">{[period, location].filter(Boolean).join(' · ')}</p>
+            </div>
+            {product && <p className="mt-1 text-sm text-gray-300">{product}</p>}
+          </div>
         </header>
-        {product && <p className="mt-1 text-sm text-gray-300">{product}</p>}
 
         <ol className="mt-5">
           {roles.map((role, index) => (
